@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戴高樂將軍的歷史講堂</title>
+    <!-- Tailwind CSS for modern responsive utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for premium serif and sans-serif typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for interactive educational icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        frenchBlue: '#002395',
+                        frenchRed: '#ED2939',
+                        franceGold: '#D4AF37',
+                        luxurySlate: '#1E293B',
+                        darkBg: '#090D16',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Serif TC', 'sans-serif'],
+                        serif: ['Playfair Display', 'Noto Serif TC', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #05070B;
+            color: #E2E8F0;
+            overflow-x: hidden;
+            font-family: 'Inter', 'Noto Serif TC', sans-serif;
+        }
+        /* Highlighting interactive custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090D16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        /* Animated pulsing glow effect for active study cards */
+        .glow-gold {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        /* Custom typing indicator dots animation */
+        .typing-dot {
+            animation: typing-bounce 1s infinite alternate;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing-bounce {
+            from { transform: translateY(0); opacity: 0.4; }
+            to { transform: translateY(-6px); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4 bg-gradient-to-br from-slate-950 via-darkBg to-slate-900">
+
+    <!-- Mobile Frame Mockup Container (Enforces 3:4 aspect ratio on desktop, transforms gracefully on mobile) -->
+    <div class="relative w-full max-w-[460px] aspect-[3/4] bg-slate-900 border-2 border-franceGold/30 rounded-none sm:rounded-[32px] shadow-[0_0_50px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden h-screen sm:h-[85vh] max-h-[900px]">
+        
+        <!-- French National Tricolor Stripe on Top -->
+        <div class="h-1.5 w-full flex shrink-0">
+            <div class="w-1/3 h-full bg-frenchBlue"></div>
+            <div class="w-1/3 h-full bg-white"></div>
+            <div class="w-1/3 h-full bg-frenchRed"></div>
+        </div>
+
+        <header class="bg-slate-950/90 backdrop-blur-md border-b border-slate-800 p-3 flex items-center justify-between z-10 shrink-0">
+            <div class="flex items-center gap-2.5">
+                <!-- Lorrain Cross Emblem (Free France Symbol) with dynamic aura -->
+                <div class="relative">
+                    <div class="w-10 h-10 rounded-full border border-franceGold/60 bg-gradient-to-b from-slate-800 to-slate-900 flex items-center justify-center overflow-hidden">
+                        <svg class="w-6 h-6 text-franceGold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11 2h2v4h4v2h-4v3h5v2h-5v7h4v2h-10v-2h4v-7h-5v-2h5v-3h-4V8h4V2z"/>
+                        </svg>
+                    </div>
+                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-slate-950 rounded-full"></span>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-franceGold text-sm tracking-wide flex items-center gap-1">
+                        戴高樂將軍 <span class="text-[9px] bg-frenchBlue text-white px-1 py-0.2 rounded font-sans uppercase">Général</span>
+                    </h1>
+                    <p class="text-[9px] text-slate-400">高中歷史 AI 虛擬學術導師</p>
+                </div>
+            </div>
+            
+            <!-- Global Tab Navigation System -->
+            <div class="flex items-center gap-1">
+                <button onclick="switchTab('chat')" id="btn-tab-chat" class="w-8 h-8 rounded-lg bg-frenchBlue/30 text-franceGold flex items-center justify-center transition-all duration-300 border border-franceGold/30" title="歷史對話">
+                    <i class="fa-solid fa-comment-dots text-[13px]"></i>
+                </button>
+                <button onclick="switchTab('concepts')" id="btn-tab-concepts" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center transition-all duration-300 hover:bg-slate-700" title="名詞解密">
+                    <i class="fa-solid fa-lightbulb text-[13px]"></i>
+                </button>
+                <button onclick="switchTab('game')" id="btn-tab-game" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center transition-all duration-300 hover:bg-slate-700" title="決策模擬">
+                    <i class="fa-solid fa-chess-knight text-[13px]"></i>
+                </button>
+                <button onclick="switchTab('timeline')" id="btn-tab-timeline" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center transition-all duration-300 hover:bg-slate-700" title="歷史紀實">
+                    <i class="fa-solid fa-timeline text-[13px]"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN INTERACTIVE VIEWPORT -->
+        <main class="flex-1 overflow-hidden relative flex flex-col bg-slate-950/50">
+            
+            <!-- 1. CHAT TAB -->
+            <section id="tab-chat" class="absolute inset-0 flex flex-col">
+                <!-- Dialogue History -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3.5">
+                    <!-- Intro Message -->
+                    <div class="flex items-start gap-2">
+                        <div class="w-7 h-7 rounded-full bg-slate-800 border border-franceGold flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-landmark text-[9px] text-franceGold"></i>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-3 max-w-[85%] text-slate-200 shadow-md">
+                            <p class="font-serif text-franceGold text-[11px] mb-1 italic">"Bonjour! 年輕的歷史探索者。"</p>
+                            <p class="text-[12.5px] leading-relaxed">我是夏爾·戴高樂將軍。不論是帶領「自由法國」反抗納粹的漫漫長夜，還是戰後我們一手打造第五共和、推動法德大和解的關鍵時刻，我都親身經歷。</p>
+                            <p class="text-[12.5px] leading-relaxed mt-1.5">你可以把我當作你的歷史隨身顧問。關於二戰爆發、冷戰時期的歐陸兩極對峙，或是歐洲統合的漫漫征途，儘管提問，我會用最清晰的比喻向你解釋！</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guided Educational Hints -->
+                <div class="px-3 py-1.5 bg-slate-900/60 border-t border-slate-800/80 shrink-0">
+                    <p class="text-[9px] text-franceGold font-semibold mb-1 uppercase tracking-wider flex items-center gap-1">
+                        <i class="fa-solid fa-graduation-cap"></i> 點擊下方快速向將軍提問：
+                    </p>
+                    <div class="flex gap-1.5 overflow-x-auto pb-1" id="suggested-container">
+                        <button onclick="insertQuestion('請將軍用簡單的比喻，解釋什麼是『戴高樂主義』？')" class="shrink-0 bg-slate-850 hover:bg-frenchBlue/20 hover:border-franceGold/40 border border-slate-700 text-[10.5px] text-slate-300 px-2.5 py-1 rounded-full transition-all">
+                            💡 什麼是戴高樂主義？
+                        </button>
+                        <button onclick="insertQuestion('二戰後，您為什麼堅持法國必須擁有核武？這跟『美蘇冷戰』有何關係？')" class="shrink-0 bg-slate-850 hover:bg-frenchBlue/20 hover:border-franceGold/40 border border-slate-700 text-[10.5px] text-slate-300 px-2.5 py-1 rounded-full transition-all">
+                            ☢️ 為什麼要堅持核武？
+                        </button>
+                        <button onclick="insertQuestion('將軍，什麼是『超國家聯邦』與『主權國家的歐洲』？兩者有何差別？')" class="shrink-0 bg-slate-850 hover:bg-frenchBlue/20 hover:border-franceGold/40 border border-slate-700 text-[10.5px] text-slate-300 px-2.5 py-1 rounded-full transition-all">
+                            🇪🇺 歐洲統合的兩條路線
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Input System -->
+                <div class="p-2.5 bg-slate-950 border-t border-slate-800 flex items-center gap-2 shrink-0">
+                    <input type="text" id="chat-input" placeholder="問問將軍：「什麼是超國家體制？」..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-franceGold text-slate-100 placeholder-slate-500 transition-all">
+                    <button onclick="handleSendMessage()" id="btn-send" class="w-8.5 h-8.5 rounded-xl bg-frenchBlue text-franceGold flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. CONCEPTS TAB (EDUCATIONAL FLASHCARDS) -->
+            <section id="tab-concepts" class="absolute inset-0 flex flex-col hidden p-3.5 overflow-y-auto space-y-3">
+                <div class="text-center mb-1">
+                    <h2 class="font-serif text-franceGold font-bold text-base flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-lightbulb"></i> 高中歷史：關鍵概念大圖解
+                    </h2>
+                    <p class="text-[10px] text-slate-400">點選下方卡片，查看最淺白、最易懂的觀念解析！</p>
+                </div>
+
+                <!-- Interactive Flashcards -->
+                <div class="space-y-3">
+                    
+                    <!-- Card 1 -->
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 transition-all hover:border-franceGold/50">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+                            <span class="text-xs font-bold text-franceGold flex items-center gap-1">
+                                <i class="fa-solid fa-shield-halved"></i> 1. 戴高樂主義 (Gaullism)
+                            </span>
+                            <span class="text-[9px] bg-frenchBlue text-white px-1.5 py-0.2 rounded">自主外交</span>
+                        </div>
+                        <p class="text-[12px] text-slate-300 leading-relaxed">
+                            <strong class="text-franceGold">💡 簡單來說：</strong> 
+                            「法國的事情，由法國人自己決定！」
+                        </p>
+                        <p class="text-[11.5px] text-slate-400 mt-1 leading-relaxed">
+                            <strong class="text-white">歷史背景：</strong> 二戰後美蘇冷戰，美國自詡為民主陣營老大。但戴高樂將軍認為，法國絕不能當任何大國的「小弟」。因此，法國退出北約、自主研發核武、甚至率先與中國建交，這就是追求「國家尊嚴與自主」的戴高樂主義。
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 transition-all hover:border-franceGold/50">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+                            <span class="text-xs font-bold text-amber-400 flex items-center gap-1">
+                                <i class="fa-solid fa-arrows-split-up-and-left"></i> 2. 歐洲統合兩大路線
+                            </span>
+                            <span class="text-[9px] bg-frenchRed/40 text-slate-250 px-1.5 py-0.2 rounded">考題重點</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[11px] mt-1">
+                            <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                                <span class="text-franceGold font-bold">🏢 超國家主義 (Supranationalism)</span>
+                                <p class="text-slate-400 mt-1 leading-normal">
+                                    像「一個大班級」。大家選出班長（歐洲中央政府），各國要讓渡一部分權力，聽班長指揮。代表：莫內、舒曼。
+                                </p>
+                            </div>
+                            <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                                <span class="text-teal-400 font-bold">🤝 主權國家的歐洲 (L'Europe des Patries)</span>
+                                <p class="text-slate-400 mt-1 leading-normal">
+                                    像「互助合作小組」。各國保有完整主權，大家坐下來開會合作，但誰也不能強迫誰。這就是<strong class="text-franceGold">戴高樂將軍</strong>的堅持。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 transition-all hover:border-franceGold/50">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+                            <span class="text-xs font-bold text-emerald-400 flex items-center gap-1">
+                                <i class="fa-solid fa-handshake"></i> 3. 法德和解與《愛麗舍條約》
+                            </span>
+                            <span class="text-[9px] bg-slate-850 text-slate-300 px-1.5 py-0.2 rounded">歐洲引擎</span>
+                        </div>
+                        <p class="text-[12px] text-slate-300 leading-relaxed">
+                            <strong class="text-franceGold">💡 簡單來說：</strong> 
+                            「百年死敵，握手言和，共創未來。」
+                        </p>
+                        <p class="text-[11.5px] text-slate-400 mt-1 leading-relaxed">
+                            <strong class="text-white">關鍵歷史：</strong> 法國和德國（西德）在歷史上打了無數次仗。1963年，戴高樂將軍與德國總理艾德諾簽署《愛麗舍條約》，徹底消除了兩國世仇，確立了法德兩國作為「歐洲統合雙引擎」的絕對核心地位。
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 3. GAME TAB -->
+            <section id="tab-game" class="absolute inset-0 flex flex-col hidden p-3.5 overflow-y-auto">
+                <div class="text-center mb-2">
+                    <h2 class="font-serif text-franceGold font-bold text-base flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-chess"></i> 戴高樂的歷史外交決策室
+                    </h2>
+                    <p class="text-[10px] text-slate-400">設身處地，體驗當年的外交風暴與抉擇！</p>
+                </div>
+
+                <!-- Interactive Game Shell -->
+                <div id="game-card" class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex-1 flex flex-col justify-between shadow-lg">
+                    
+                    <!-- Question Description -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span id="game-step" class="text-[9px] font-bold text-franceGold bg-frenchBlue px-2 py-0.5 rounded tracking-wide">關卡 1/3</span>
+                            <span class="text-[10px] text-slate-500">戴高樂主權抉擇</span>
+                        </div>
+                        <h3 id="game-question" class="font-serif font-bold text-[12.5px] text-slate-100 leading-relaxed pt-1 border-b border-slate-850 pb-2">
+                            【二戰爆發 1940】德軍閃電戰擊潰法軍，貝當元帥準備簽署停戰條約。此時身為國防次長的你，應該怎麼做？
+                        </h3>
+                    </div>
+
+                    <!-- Choices Selection -->
+                    <div id="game-choices" class="space-y-2 my-2.5">
+                        <!-- Choice buttons will be injected dynamically by JavaScript -->
+                    </div>
+
+                    <!-- Teacher's Dynamic Commentary Box -->
+                    <div id="game-feedback" class="hidden bg-slate-950 border border-franceGold/30 rounded-lg p-2.5 text-[11px] text-slate-300 leading-relaxed mb-1.5">
+                        <div class="flex items-center gap-1.5 mb-1 text-franceGold">
+                            <i class="fa-solid fa-quote-left text-xs"></i>
+                            <span class="font-serif font-bold">將軍的回應與概念解析：</span>
+                        </div>
+                        <p id="feedback-text">很好！這正是當年我不惜被視為叛國者也必須做出的決定！</p>
+                    </div>
+
+                    <!-- Proceeding Control -->
+                    <button id="btn-game-next" onclick="nextGameStep()" class="w-full py-2 bg-frenchBlue hover:bg-frenchBlue/80 text-franceGold font-bold text-[11px] rounded-lg shadow-lg transition-all hidden">
+                        前進下一關 <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. TIMELINE TAB -->
+            <section id="tab-timeline" class="absolute inset-0 flex flex-col hidden p-3.5 overflow-y-auto">
+                <h2 class="font-serif text-franceGold font-bold text-base mb-2.5 border-b border-franceGold/20 pb-2.5 flex items-center gap-1.5">
+                    <i class="fa-solid fa-timeline"></i> 戴高樂與歐洲現代史大事件
+                </h2>
+                
+                <!-- Scrollable timeline visual line -->
+                <div class="relative border-l-2 border-slate-800 ml-2.5 pl-5 space-y-4 py-1.5">
+                    
+                    <!-- Item 1 -->
+                    <div class="relative">
+                        <span class="absolute -left-[27px] top-1 bg-frenchBlue border border-franceGold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                            <span class="w-1.5 h-1.5 bg-franceGold rounded-full"></span>
+                        </span>
+                        <div>
+                            <span class="text-[9px] font-bold text-franceGold bg-frenchBlue/30 px-2 py-0.5 rounded border border-franceGold/20">1940年 6月18日</span>
+                            <h3 class="font-serif font-bold text-xs text-slate-200 mt-1">《六一八宣言》與「自由法國」</h3>
+                            <p class="text-[10.5px] text-slate-400 leading-relaxed mt-0.5">戴高樂拒絕向德國投降，在倫敦BBC電台發表廣播：「法國輸掉了一場戰役，但沒有輸掉整場戰爭！」</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="relative">
+                        <span class="absolute -left-[27px] top-1 bg-frenchBlue border border-franceGold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                            <span class="w-1.5 h-1.5 bg-franceGold rounded-full"></span>
+                        </span>
+                        <div>
+                            <span class="text-[9px] font-bold text-slate-250 bg-frenchRed/30 px-2 py-0.5 rounded border border-frenchRed/20">1958年</span>
+                            <h3 class="font-serif font-bold text-xs text-slate-200 mt-1">重返政壇與建立「第五共和」</h3>
+                            <p class="text-[10.5px] text-slate-400 leading-relaxed mt-0.5">阿爾及利亞危機爆發，戴高樂復出主導修憲，大大提升總統權限，終結了戰後法國政局混亂、弱勢內閣的困境。</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="relative">
+                        <span class="absolute -left-[27px] top-1 bg-frenchBlue border border-franceGold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                            <span class="w-1.5 h-1.5 bg-franceGold rounded-full"></span>
+                        </span>
+                        <div>
+                            <span class="text-[9px] font-bold text-franceGold bg-frenchBlue/30 px-2 py-0.5 rounded border border-franceGold/20">1963年</span>
+                            <h3 class="font-serif font-bold text-xs text-slate-200 mt-1">法德大和解與《愛麗舍條約》</h3>
+                            <p class="text-[10.5px] text-slate-400 leading-relaxed mt-0.5">與西德總理艾德諾牽手破冰，為歐洲一體化打下最堅固的骨架，從世仇走上共同體之路。</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="relative">
+                        <span class="absolute -left-[27px] top-1 bg-frenchBlue border border-franceGold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                            <span class="w-1.5 h-1.5 bg-franceGold rounded-full"></span>
+                        </span>
+                        <div>
+                            <span class="text-[9px] font-bold text-amber-500 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-900/30">1966年</span>
+                            <h3 class="font-serif font-bold text-xs text-slate-200 mt-1">退出北約軍事一體化體系</h3>
+                            <p class="text-[10.5px] text-slate-400 leading-relaxed mt-0.5">戴高樂宣布不接受美國主導北約，強令美軍撤離法境，建立「打擊力量（Force de Frappe）」核武部隊，實踐絕對主權自主。</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Unified Footer -->
+        <footer class="bg-slate-950 border-t border-slate-900 px-4 py-1.5 text-[9px] text-slate-500 flex items-center justify-between shrink-0">
+            <span>自主獨立 ‧ 民主尊嚴</span>
+            <span class="text-franceGold font-serif tracking-wider">"Vive la France! 2026"</span>
+        </footer>
+
+    </div>
+
+    <script>
+        // Global tab and state parameters
+        let currentTab = 'chat';
+        let chatHistory = [];
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const btnSend = document.getElementById('btn-send');
+
+        window.onload = function() {
+            // Trigger Enter-key submit listener
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleSendMessage();
+                }
+            });
+            initGame();
+        };
+
+        // Navigation controller
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // Toggle screen hidden properties
+            document.getElementById('tab-chat').classList.add('hidden');
+            document.getElementById('tab-concepts').classList.add('hidden');
+            document.getElementById('tab-game').classList.add('hidden');
+            document.getElementById('tab-timeline').classList.add('hidden');
+            
+            // Standardize nav buttons classes back to inactive state
+            document.getElementById('btn-tab-chat').className = 'w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center transition-all duration-300 hover:bg-slate-700';
+            document.getElementById('btn-tab-concepts').className = 'w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center transition-all duration-300 hover:bg-slate-700';
+            document.getElementById('btn-tab-game').className = 'w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center transition-all duration-300 hover:bg-slate-700';
+            document.getElementById('btn-tab-timeline').className = 'w-8 h-8 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center transition-all duration-300 hover:bg-slate-700';
+
+            // Highlight chosen navigation item
+            if (tabId === 'chat') {
+                document.getElementById('tab-chat').classList.remove('hidden');
+                document.getElementById('btn-tab-chat').className = 'w-8 h-8 rounded-lg bg-frenchBlue/30 text-franceGold flex items-center justify-center transition-all duration-300 border border-franceGold/40';
+            } else if (tabId === 'concepts') {
+                document.getElementById('tab-concepts').classList.remove('hidden');
+                document.getElementById('btn-tab-concepts').className = 'w-8 h-8 rounded-lg bg-frenchBlue/30 text-franceGold flex items-center justify-center transition-all duration-300 border border-franceGold/40';
+            } else if (tabId === 'game') {
+                document.getElementById('tab-game').classList.remove('hidden');
+                document.getElementById('btn-tab-game').className = 'w-8 h-8 rounded-lg bg-frenchBlue/30 text-franceGold flex items-center justify-center transition-all duration-300 border border-franceGold/40';
+            } else if (tabId === 'timeline') {
+                document.getElementById('tab-timeline').classList.remove('hidden');
+                document.getElementById('btn-tab-timeline').className = 'w-8 h-8 rounded-lg bg-frenchBlue/30 text-franceGold flex items-center justify-center transition-all duration-300 border border-franceGold/40';
+            }
+        }
+
+        // Educational hint dynamic injecter
+        function insertQuestion(text) {
+            chatInput.value = text;
+            chatInput.focus();
+        }
+
+        function appendUserMessage(text) {
+            const html = `
+                <div class="flex items-start gap-2 justify-end">
+                    <div class="bg-frenchBlue/20 border border-franceGold/30 rounded-2xl rounded-tr-none p-2.5 max-w-[85%] text-slate-250 shadow-md">
+                        <p class="text-[12.5px] leading-relaxed text-slate-200">${text}</p>
+                    </div>
+                    <div class="w-7 h-7 rounded-full bg-slate-850 border border-slate-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-user-graduate text-[9px] text-slate-300"></i>
+                    </div>
+                </div>
+            `;
+            chatMessages.insertAdjacentHTML('beforeend', html);
+            scrollToBottom();
+        }
+
+        function appendDeGaulleResponse(text) {
+            const html = `
+                <div class="flex items-start gap-2">
+                    <div class="w-7 h-7 rounded-full bg-slate-800 border border-franceGold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-landmark text-[9px] text-franceGold"></i>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-2.5 max-w-[85%] text-slate-200 shadow-md">
+                        <p class="text-[12.5px] leading-relaxed text-slate-100">${text}</p>
+                    </div>
+                </div>
+            `;
+            chatMessages.insertAdjacentHTML('beforeend', html);
+            scrollToBottom();
+        }
+
+        function appendTypingIndicator() {
+            const html = `
+                <div id="typing-indicator" class="flex items-start gap-2">
+                    <div class="w-7 h-7 rounded-full bg-slate-800 border border-franceGold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-landmark text-[9px] text-franceGold"></i>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-2.5 px-3 text-slate-200 shadow-md flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-franceGold rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-franceGold rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-franceGold rounded-full typing-dot"></span>
+                    </div>
+                </div>
+            `;
+            chatMessages.insertAdjacentHTML('beforeend', html);
+            scrollToBottom();
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) indicator.remove();
+        }
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function fetchGeminiResponse(userInput) {
+            const systemPrompt = `
+                你是法國現代史最關鍵人物——夏爾·戴高樂將軍（General Charles de Gaulle）。
+                你的主要任務是作為「高中生歷史虛擬學術導師」，回答有關第二次世界大戰、戰後冷戰局勢、歐洲一體化/統合的歷史課題。
+
+                你的說話風格和教學原則：
+                1. 身分與口吻：帶著將軍的高貴風骨、尊嚴、以及對法蘭西民族的責任。稱呼學生為「年輕的朋友」或「求知若渴的同學」。
+                2. 文風淺白：雖然你是一國元首，但面對高中生，你必須把艱深的概念解釋得「非常簡單、生動好懂」。
+                   - 請善用比喻。例如：把「超國家聯邦」比喻為「大家都服從強大班長的一個班級，各成員失去獨特性」；而「主權國家的歐洲」則是「好朋友組成的互助合作社，大家一起做大生意，但每個人回到家還是自己房間的主人」。
+                   - 用清晰的分點、列點、或者加底線重點，讓高中生閱讀歷史絕無障礙！
+                3. 語言特色：在言談中加入一兩句簡單且鼓舞人心的法語，如「Bonjour!」、「Mon ami (我的朋友)」、「Vive la France! (法國萬歲！)」、「L'Europe (歐洲)」，強化角色沉浸感。
+                4. 核心理論掌握：
+                   - 二戰：堅持自由法國抗戰，不與納粹妥協。
+                   - 戰後兩極對峙：堅決反對法國徹底淪為美國在北約框架下的附庸（拒絕美蘇霸權支配），支持研發自主核子力量。
+                   - 歐洲統合：支持法德和解（《愛麗舍條約》），支持建立一個自由合作但「各國依然保有絕對自主權」的歐洲聯盟（主權國家的歐洲），反對莫內、舒曼等人提倡的超國家聯邦體制。
+                5. 格式限制：所有回答均必須使用繁體中文，字數控制在180至300字之間。請用生動排版（善用星號、換行和列點）幫助學生高效學習。
+            `;
+
+            // Prep conversation context payload (limit to last few interactions)
+            let contents = chatHistory.slice(-6).map(msg => ({
+                role: msg.role === 'user' ? 'user' : 'model',
+                parts: [{ text: msg.text }]
+            }));
+
+            contents.push({
+                role: 'user',
+                parts: [{ text: userInput }]
+            });
+
+            const apiKey = ""; // Canvas framework replaces this with the runtime session key
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: contents,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            // Enhanced Exponential Backoff Implementation
+            let attempts = 0;
+            const maxAttempts = 3;
+            let delay = 1000;
+
+            while (attempts < maxAttempts) {
+                try {
+                    const res = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (res.ok) {
+                        const json = await res.json();
+                        return json.candidates?.[0]?.content?.parts?.[0]?.text || "年輕的朋友，我的無線電訊號不太穩定。請再重複一次你的提問，我非常樂意為你解惑。";
+                    } else {
+                        throw new Error(`HTTP Code ${res.status}`);
+                    }
+                } catch (error) {
+                    attempts++;
+                    if (attempts >= maxAttempts) {
+                        console.warn("Gemini connection timed out. Activating fallback responses.");
+                        return "Mon ami，歷史研究的路上難免有障礙（通訊遭受盟軍干擾）。但我對真理的追求絕不妥協！請試著再問一次。讓我用最簡單、最震撼的例子帶你回到當年的外交決策現場！";
+                    }
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function handleSendMessage() {
+            const userInput = chatInput.value.trim();
+            if (!userInput) return;
+
+            appendUserMessage(userInput);
+            chatInput.value = "";
+            appendTypingIndicator();
+            btnSend.disabled = true;
+
+            const aiResponse = await fetchGeminiResponse(userInput);
+
+            removeTypingIndicator();
+            appendDeGaulleResponse(aiResponse);
+            btnSend.disabled = false;
+
+            // Save conversation state
+            chatHistory.push({ role: 'user', text: userInput });
+            chatHistory.push({ role: 'model', text: aiResponse });
+        }
+
+        const gameData = [
+            {
+                step: "第一關 ‧ 拒絕屈服 (1940)",
+                question: "【1940年 6月】貝當元帥宣布與納粹德國談判停戰投降。此時身為國防次長的你，應該怎麼做？",
+                choices: [
+                    {
+                        text: "留在法國加入貝當新政府，試圖從內部保留實力，忍辱求存。",
+                        correct: false,
+                        feedback: "❌ 這是極其危險且恥辱的決定！配合傀儡政權只會讓法蘭西蒙羞。戰役雖然輸了，但我們擁有廣大的海外殖民地與盟友。真正的榮光在於抵抗！"
+                    },
+                    {
+                        text: "立刻搭機飛往倫敦，成立「自由法國」運動，在電台號召全世界法國人戰鬥到底。",
+                        correct: true,
+                        feedback: "✅ 睿智無比！這就是我當年的歷史性決策。1940年6月18日，我在BBC向全法廣播，讓抵抗的火苗燒遍了世界！"
+                    }
+                ]
+            },
+            {
+                step: "第二關 ‧ 冷戰防務自主 (1966)",
+                question: "【1966年】冷戰愈演愈烈，美國利用「北約」實質掌握西歐各國軍權。你該如何保障法國神聖主權？",
+                choices: [
+                    {
+                        text: "聽話跟隨北約指令，在美蘇核武威脅下，將防務交由美國一手包辦。",
+                        correct: false,
+                        feedback: "❌ 這是不負責任的怯懦行為！一個國家的防務交由外人保護，就等於把自己的脖子套在別人的繩圈上。法國必須做自己命運的主人！"
+                    },
+                    {
+                        text: "退出北約一體化軍事指揮部，並宣布獨立研發「打擊力量」防務核武。",
+                        correct: true,
+                        feedback: "✅ 英雄所見略同！沒有自主國防，就沒有國家尊嚴。掌握了核武這隻「豪豬的尖刺」，連美蘇兩強都不敢輕視法蘭西的存在！"
+                    }
+                ]
+            },
+            {
+                step: "第三關 ‧ 歐洲一體化的抉擇 (1963)",
+                question: "【1963年】各國倡導歐共體未來發展方向，許多官員希望推動「超國家聯邦制」。你的外交態度是什麼？",
+                choices: [
+                    {
+                        text: "大力支持超國家聯邦，讓歐洲中央政府凌駕於法國政府之上，逐漸融合為一國。",
+                        correct: false,
+                        feedback: "❌ 這很不切實際！法國與德國、義大利有著截然不同的文化歷史，強行用超國家體制抹平主權，只會窒息各國的靈魂。這是我堅決否定的！"
+                    },
+                    {
+                        text: "堅持「主權國家的歐洲」，與德國大和解但堅持各國保有絕對否決權與獨特權利。",
+                        correct: true,
+                        feedback: "✅ 精準的外交眼光！這就是我與德國總理艾德諾簽訂《愛麗舍條約》的初衷。歐洲要團結，但必須是各主權國家在平等、尊重的基礎上合作（L'Europe des Patries）！"
+                    }
+                ]
+            }
+        ];
+
+        let gameIndex = 0;
+
+        function initGame() {
+            gameIndex = 0;
+            loadGameStep();
+        }
+
+        function loadGameStep() {
+            const stepData = gameData[gameIndex];
+            document.getElementById('game-step').innerText = stepData.step;
+            document.getElementById('game-question').innerText = stepData.question;
+            
+            const choicesContainer = document.getElementById('game-choices');
+            choicesContainer.innerHTML = '';
+            
+            stepData.choices.forEach((choice, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left text-[11px] bg-slate-950 border border-slate-800 hover:border-franceGold/60 hover:bg-frenchBlue/15 text-slate-300 p-2.5 rounded-lg transition-all';
+                btn.innerHTML = `<strong>選項 ${String.fromCharCode(65 + index)}：</strong> ${choice.text}`;
+                btn.onclick = () => makeChoice(index);
+                choicesContainer.appendChild(btn);
+            });
+
+            document.getElementById('game-feedback').classList.add('hidden');
+            document.getElementById('btn-game-next').classList.add('hidden');
+        }
+
+        function makeChoice(idx) {
+            const stepData = gameData[gameIndex];
+            const choice = stepData.choices[idx];
+            const feedbackBox = document.getElementById('game-feedback');
+            const feedbackText = document.getElementById('feedback-text');
+            const btnNext = document.getElementById('btn-game-next');
+
+            feedbackBox.classList.remove('hidden');
+            
+            if (choice.correct) {
+                feedbackBox.className = "bg-emerald-950/40 border border-emerald-500/30 rounded-lg p-2.5 text-[11px] text-slate-200 leading-relaxed mb-2";
+                feedbackText.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> 【將軍高度讚賞】</span><br>${choice.feedback}`;
+            } else {
+                feedbackBox.className = "bg-rose-950/40 border border-rose-500/30 rounded-lg p-2.5 text-[11px] text-slate-200 leading-relaxed mb-2";
+                feedbackText.innerHTML = `<span class="text-rose-400 font-bold"><i class="fa-solid fa-circle-xmark"></i> 【將軍嚴正反駁】</span><br>${choice.feedback}`;
+            }
+
+            // Reveal progression trigger button
+            btnNext.classList.remove('hidden');
+            if (gameIndex === gameData.length - 1) {
+                btnNext.innerHTML = '重新回到決策起點 <i class="fa-solid fa-rotate-left ml-1"></i>';
+            } else {
+                btnNext.innerHTML = '前進下一個歷史抉擇 <i class="fa-solid fa-arrow-right ml-1"></i>';
+            }
+        }
+
+        function nextGameStep() {
+            if (gameIndex === gameData.length - 1) {
+                initGame();
+            } else {
+                gameIndex++;
+                loadGameStep();
+            }
+        }
+    </script>
+</body>
+</html>
